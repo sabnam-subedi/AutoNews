@@ -41,14 +41,14 @@ def fetch_feed(source: Dict[str, str]) -> List[Dict[str, str]]:
         response = requests.get(source["url"], headers=HEADERS, timeout=10)
         response.raise_for_status()
     except Exception as exc:  # noqa: BLE001 - simple script
-        print(f"⚠️  {source['name']} skipped: {exc}")
+        print(f" {source['name']} skipped: {exc}")
         return []
 
     try:
         soup = BeautifulSoup(response.text, "xml")
     except FeatureNotFound:
         soup = BeautifulSoup(response.text, "html.parser")
-        print(f"ℹ️  {source['name']} parsed with html.parser fallback.")
+        print(f"ℹ  {source['name']} parsed with html.parser fallback.")
     items = soup.find_all("item")
 
     entries: List[Dict[str, str]] = []
@@ -145,7 +145,7 @@ def main() -> None:
     df.drop(columns=["published_parsed"], inplace=True)
     df.to_csv("automotive_news.csv", index=False)
 
-    print(f"✅ Articles collected: {len(df)}")
+    print(f" Articles collected: {len(df)}")
     print("Saved to automotive_news.csv")
 
     combined_text = " ".join(
