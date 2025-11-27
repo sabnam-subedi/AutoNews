@@ -1,5 +1,3 @@
-"""Simple automobile news monitor with basic trend extraction."""
-
 from collections import Counter
 from datetime import datetime
 import re
@@ -17,7 +15,7 @@ HEADERS = {
 DATE_START = datetime(2022, 1, 1)
 DATE_END = datetime(2025, 12, 31, 23, 59, 59)
 
-# RSS feeds chosen for automotive coverage; swap or add your own if needed.
+
 SOURCES = [
     {
         "name": "Google News - Automotive",
@@ -40,7 +38,7 @@ def fetch_feed(source: Dict[str, str]) -> List[Dict[str, str]]:
     try:
         response = requests.get(source["url"], headers=HEADERS, timeout=10)
         response.raise_for_status()
-    except Exception as exc:  # noqa: BLE001 - simple script
+    except Exception as exc:  
         print(f" {source['name']} skipped: {exc}")
         return []
 
