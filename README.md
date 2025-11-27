@@ -30,7 +30,4 @@ A simple, dependency-minimal RSS collector that aggregates automotive news into 
 - Adjust `DATE_START` and `DATE_END` (UTC) to control the date filter.
 - Update `HEADERS` if your environment requires a different user agent.
 
-## Troubleshooting
-- No articles saved: verify network access and that sources still provide RSS.
-- Empty after filtering: widen the date range in `scripts.py`.
-- SSL/cert errors: try running again in the activated virtualenv so it uses your system certificates.
+

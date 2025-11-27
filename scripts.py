@@ -46,7 +46,7 @@ def fetch_feed(source: Dict[str, str]) -> List[Dict[str, str]]:
         soup = BeautifulSoup(response.text, "xml")
     except FeatureNotFound:
         soup = BeautifulSoup(response.text, "html.parser")
-        print(f"ℹ  {source['name']} parsed with html.parser fallback.")
+        print(f"  {source['name']} parsed with html.parser fallback.")
     items = soup.find_all("item")
 
     entries: List[Dict[str, str]] = []
@@ -151,7 +151,7 @@ def main() -> None:
     )
     top_keywords = extract_keywords(combined_text)
 
-    print("\n🔎 Top keywords across sources:")
+    print("\n Top keywords across sources:")
     for word, count in top_keywords:
         print(f"{word}: {count}")
 
